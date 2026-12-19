@@ -32,7 +32,13 @@ class ActivityTests(unittest.TestCase):
             print('Confusion matrix',torch.bincount(2*y+logits.argmax(1),minlength=4).reshape(2,2))
 
     def test_demo(self):
-        cap = cv2.VideoCapture('demo.mp4')
+        self.check_video('demo.mp4')
+
+    def test_photo_video(self):
+        self.check_video('photo_demo.mp4')
+
+    def check_video(self,path):
+        cap = cv2.VideoCapture(path)
         count = 0
         while True:
             ok,frame = cap.read()
@@ -42,3 +48,4 @@ class ActivityTests(unittest.TestCase):
             count+=1
         cap.release()
         self.assertEqual(count,1462)
+
